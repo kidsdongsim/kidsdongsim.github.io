@@ -66,23 +66,13 @@
   <div class="notice" id="notice-seminar"><div class="box">
   <div class="row seminar-row"><span class="tag o">📢 12월 4일 세미나 일정</span><div><h3>킨덜그 전국설명회 및 2027 OT 연수</h3><p>12월 4일(금) 10:20 ~ 14:00</p></div><div class="seminar-actions"><a class="btn btn-navy btn-sm" href="https://dahamedu.co.kr/daegu-1204" target="_blank" rel="noopener noreferrer">일정 자세히 보기</a></div></div>
 </div></div>
-  <div class="notice gift-notice" id="seasonal-gifts"><div class="box">
-  <div class="row"><span class="tag g">🎅 겨울 선물</span><div><h3>크리스마스 캐릭터 니트 모자</h3><p>연말 사진이 더 귀여워지는 니트 모자 · 판매가 11,000원</p></div><a class="btn btn-teal btn-sm" href="#gift-hat">자세히 보기</a></div>
-  <div class="row"><span class="tag b">🎓 수료·졸업 선물</span><div><h3>수료 &amp; 졸업선물세트</h3><p>반짝반짝 빛나는 새로운 시작을 응원해요 · 1세트 12,000원</p></div><a class="btn btn-navy btn-sm" href="#gift-graduation">자세히 보기</a></div>
-</div></div>
-  </div>
+    </div>
   <div class="who">
     <a href='benefit'><img class="tile" src="images/svc-02.png" alt=""><div><small>FOR DIRECTORS</small><b>원장님이신가요?</b><span>프로그램 선정, 설명회, 원 운영 지원 안내</span></div><i>→</i></a>
     <a href='parents'><img class="tile" src="images/svc-03.png" alt=""><div><small>FOR PARENTS</small><b>학부모님이신가요?</b><span>우리 아이가 원에서 만나는 배움 안내</span></div><i>→</i></a>
   </div>
 </div></section>
 
-<div id="gift-hat" class="seminar-overlay gift-overlay" role="dialog" aria-modal="true" aria-label="크리스마스 캐릭터 니트 모자 자세히 보기">
-  <div class="seminar-panel gift-panel gift-panel-hat"><a class="seminar-close" href="#seasonal-gifts" aria-label="상품 안내 닫기">×</a><h2>크리스마스 캐릭터 니트 모자</h2><img src="images/gift-character-knit-hat.jpg" alt="크리스마스 캐릭터 니트 모자 세 가지 색상과 상세 안내, 판매가 11,000원" width="904" height="1280"><div class="seminar-panel-actions"><a class='btn btn-yellow' href='contact#quick-contact'>상품 문의하기</a></div></div>
-</div>
-<div id="gift-graduation" class="seminar-overlay gift-overlay" role="dialog" aria-modal="true" aria-label="수료 졸업선물세트 자세히 보기">
-  <div class="seminar-panel gift-panel gift-panel-wide"><a class="seminar-close" href="#seasonal-gifts" aria-label="상품 안내 닫기">×</a><h2>수료 &amp; 졸업선물세트</h2><img src="images/gift-graduation-original.jpg" alt="수료·졸업선물세트의 아크릴 액자와 미니 캐리어 원본 상품 이미지" width="654" height="933"><div class="gift-detail-copy"><p class="gift-detail-price">1세트 12,000원</p><p>수료와 졸업을 기념하는 아크릴 액자와 미니 캐리어를 담은 선물 세트입니다.</p><ul><li>아크릴 수료액자 1개 (약 가로 13 × 세로 19cm)</li><li>액자 케이스 1개</li><li>미니 캐리어 1개 (약 가로 30.5 × 세로 30 × 높이 13.5cm)</li><li>꾸미기 스티커 1세트</li></ul><p class="gift-detail-note">액자 케이스 색상과 꾸미기 스티커는 랜덤 발송입니다.</p></div><div class="seminar-panel-actions"><a class='btn btn-yellow' href='contact#quick-contact'>상품 문의하기</a></div></div>
-</div>
 
 
 <section class="mbook" id="morning-books" aria-label="원장님이 읽는 아침책방"></section>
@@ -196,6 +186,10 @@
 <script src="assets/site.js?v=kd8"></script>
 <script src="assets/visits.js?v=kd8" defer></script>
 <script src="assets/books-data.js"></script>
+<script>window.__MB_LOCAL = window.MORNING_BOOKS;</script>
+<!-- 아침책방: 중부산동심 홈페이지(jbdongsim.co.kr)의 최신 책 목록을 그대로 불러와 표시 (불러오기 실패 시 위 사본 사용) -->
+<script src="https://jbdongsim.co.kr/assets/books-data.js"></script>
+<script>(function(){var L=window.MORNING_BOOKS;if(!L||L===window.__MB_LOCAL)return;var S='https://jbdongsim.co.kr/';var fix=function(v){return typeof v==='string'?v.replace(/중부산동심/g,'키즈동심'):Array.isArray(v)?v.map(fix):v;};L.forEach(function(b){['cover','video','poster'].forEach(function(k){if(b[k]&&!/^https?:/.test(b[k]))b[k]=S+b[k].replace(/^\//,'');});Object.keys(b).forEach(function(k){if(['cover','video','poster','driveId'].indexOf(k)<0)b[k]=fix(b[k]);});});})();</script>
 <script src="assets/morning-books.js?v=kd8"></script>
 <script src="assets/bgm.js?v=6" defer></script>
 </body>
