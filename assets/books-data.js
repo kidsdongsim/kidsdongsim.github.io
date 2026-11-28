@@ -1,7 +1,7 @@
 /* 원장님이 읽는 아침책방 데이터
    - 평일 아침 루틴이 새 책을 이 배열 맨 끝에 추가합니다.
    - date: 'YYYY-MM-DD' (공개일, 한국 시간)
-   - cover: 'https://jbdongsim.co.kr/images/book-YYYY-MM-DD.jpg' (없으면 빈 문자열)
+   - cover: 'images/book-YYYY-MM-DD.jpg' (없으면 빈 문자열)
    - points: 핵심 요약 3개 / summary: 전체 요약 문단 배열
    - driveId: 원본 파일 Google Drive ID (중복 처리 방지용, 화면에는 표시하지 않음) */
 window.MORNING_BOOKS = [
@@ -16,9 +16,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-19.jpg",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-19.mp4?v=4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-19-poster.jpg",
+ "cover": "images/book-2026-11-19.jpg",
+ "video": "assets/book-2026-11-19.mp4?v=4",
+ "poster": "images/book-2026-11-19-poster.jpg",
  "quote": "AI는 기술이 아니다, 문명이다.",
  "points": [
   "AI는 도구가 아니라 문명입니다. 일하는 장소가 아니라 ‘나’라는 주어 자체가 다시 쓰이고 있어요.",
@@ -54,9 +54,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-20.jpg",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-20.mp4?v=4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-20-poster.jpg",
+ "cover": "images/book-2026-11-20.jpg",
+ "video": "assets/book-2026-11-20.mp4?v=4",
+ "poster": "images/book-2026-11-20-poster.jpg",
  "quote": "각 대륙의 장기적인 역사에서 나타나는 큰 차이는 그 대륙에 정착한 사람들의 타고난 차이가 아니라, 환경의 차이에서 비롯된 것",
  "points": [
   "대륙마다 역사가 달라진 까닭은 사람의 타고난 능력이 아니라 환경의 차이입니다. 인종 간 우열이라는 편견을 정면으로 무너뜨려요.",
@@ -93,9 +93,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-23.jpg?v=2",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-23.mp4?v=4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-23-poster.jpg?v=2",
+ "cover": "images/book-2026-11-23.jpg?v=2",
+ "video": "assets/book-2026-11-23.mp4?v=4",
+ "poster": "images/book-2026-11-23-poster.jpg?v=2",
  "quote": "문제에 대한 대화는 문제를 만들어 내고, 해결에 대한 대화는 해결책을 만들어 낸다.",
  "points": [
   "문제의 원인을 캐묻기보다 ‘원하는 미래’를 묻는 대화가 해결로 가는 지름길입니다. 문제 이야기는 문제를, 해결 이야기는 해결책을 만들어요.",
@@ -132,9 +132,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-24.jpg",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-24.mp4?v=4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-24-poster.jpg",
+ "cover": "images/book-2026-11-24.jpg",
+ "video": "assets/book-2026-11-24.mp4?v=4",
+ "poster": "images/book-2026-11-24-poster.jpg",
  "quote": "완벽을 도모하느라 주저하기보다는 일단 해보는 것이 낫다.",
  "points": [
   "2027년 표어는 '알파쉽(ALPHA SHEEP)'. 양떼처럼 유행에 휩쓸리지 말고, 자기 생각을 먼저 실행하는 첫 번째 양이 되자는 뜻입니다.",
@@ -173,9 +173,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-25.jpg?v=2",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-25.mp4?v=2",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-25-poster.jpg?v=2",
+ "cover": "images/book-2026-11-25.jpg?v=2",
+ "video": "assets/book-2026-11-25.mp4?v=2",
+ "poster": "images/book-2026-11-25-poster.jpg?v=2",
  "quote": "건설적인 갈등의 초석은 훌륭한 경청이다.",
  "points": [
   "가족은 서로 영향을 주고받는 하나의 체계예요. 가족의 대화가 ‘얼마나 가깝게 뭉치는가(응집)’와 ‘변화에 얼마나 유연하게 맞추는가(적응)’를 조절합니다.",
@@ -213,9 +213,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-26.jpg",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-26.mp4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-26-poster.jpg",
+ "cover": "images/book-2026-11-26.jpg",
+ "video": "assets/book-2026-11-26.mp4",
+ "poster": "images/book-2026-11-26-poster.jpg",
  "quote": "공부의 핵심은 익히는 것입니다.",
  "points": [
   "공부 잘하는 아이들의 공통점은 열정·시간·전략입니다. 열정은 강요로 생기지 않고, “해 보니 늘었다”는 자기효능감에서 자랍니다.",
@@ -253,9 +253,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-27.jpg",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-27.mp4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-27-poster.jpg",
+ "cover": "images/book-2026-11-27.jpg",
+ "video": "assets/book-2026-11-27.mp4",
+ "poster": "images/book-2026-11-27-poster.jpg",
  "quote": "AI가 아무리 똑똑해져도, 결국 사람을 설득하고 사람과 함께 일하는 건 사람입니다.",
  "points": [
   "AI가 엉뚱한 답을 낸다면 대개 지시가 문제입니다. 누가, 누구에게, 왜, 어떤 상황에서 하는 일인지 맥락을 알려 줘야 제대로 답합니다.",
@@ -293,9 +293,9 @@ window.MORNING_BOOKS = [
   "교사",
   "부모"
  ],
- "cover": "https://jbdongsim.co.kr/images/book-2026-11-30.jpg",
- "video": "https://jbdongsim.co.kr/assets/book-2026-11-30.mp4",
- "poster": "https://jbdongsim.co.kr/images/book-2026-11-30-poster.jpg",
+ "cover": "images/book-2026-11-30.jpg",
+ "video": "assets/book-2026-11-30.mp4",
+ "poster": "images/book-2026-11-30-poster.jpg",
  "quote": "인생을 결정하는 건 바로 하루의 기분이다.",
  "points": [
   "기분은 날씨처럼 저절로 오가지만, 그 기분을 어떤 말과 행동으로 드러낼지는 내가 고를 수 있습니다. 감정과 태도를 구분하는 것이 출발점입니다.",

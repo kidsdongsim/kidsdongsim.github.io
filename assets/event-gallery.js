@@ -1,29 +1,29 @@
 (function () {
   var SETS = {
     banner: [
-      ['https://jbdongsim.co.kr/images/event-support-banner-9.jpg', '졸업 현수막 · 졸업을 축하해요!'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-10.jpg', '졸업·수료 현수막 · 축졸업&수료'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-11.jpg', '졸업 포토존 현수막 · 졸업, 축하해'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-3.jpg', '역할놀이 현수막 · 2호 소방서(119)'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-5.jpg', '역할놀이 현수막 · 3호 미용실'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-4.jpg', '역할놀이 현수막 · 4호 마켓'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-6.jpg', '역할놀이 현수막 · 6호 교통경찰'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-8.jpg', '역할놀이 현수막 · 8호 레스토랑'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-7.jpg', '역할놀이 현수막 · 10호 병원'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-1.jpg', '크리스마스 포토존 현수막 1'],
-      ['https://jbdongsim.co.kr/images/event-support-banner-2.jpg', '크리스마스 포토존 현수막 2']
+      ['images/event-support-banner-9.jpg', '졸업 현수막 · 졸업을 축하해요!'],
+      ['images/event-support-banner-10.jpg', '졸업·수료 현수막 · 축졸업&수료'],
+      ['images/event-support-banner-11.jpg', '졸업 포토존 현수막 · 졸업, 축하해'],
+      ['images/event-support-banner-3.jpg', '역할놀이 현수막 · 2호 소방서(119)'],
+      ['images/event-support-banner-5.jpg', '역할놀이 현수막 · 3호 미용실'],
+      ['images/event-support-banner-4.jpg', '역할놀이 현수막 · 4호 마켓'],
+      ['images/event-support-banner-6.jpg', '역할놀이 현수막 · 6호 교통경찰'],
+      ['images/event-support-banner-8.jpg', '역할놀이 현수막 · 8호 레스토랑'],
+      ['images/event-support-banner-7.jpg', '역할놀이 현수막 · 10호 병원'],
+      ['images/event-support-banner-1.jpg', '크리스마스 포토존 현수막 1'],
+      ['images/event-support-banner-2.jpg', '크리스마스 포토존 현수막 2']
     ],
     briefing: [
-      ['https://jbdongsim.co.kr/images/event-support-briefing-1.jpg', '설명회·오리엔테이션 진행 · 아나운서급 서울말 진행']
+      ['images/event-support-briefing-1.jpg', '설명회·오리엔테이션 진행 · 아나운서급 서울말 진행']
     ],
     emcee: [
-      ['https://jbdongsim.co.kr/images/event-support-emcee-1.jpg', '재롱잔치 사회 · 무대 진행 현장']
+      ['images/event-support-emcee-1.jpg', '재롱잔치 사회 · 무대 진행 현장']
     ],
     air: [
-      ['https://jbdongsim.co.kr/images/event-support-air-all-v3.jpg', '에어아치 · 설치 모습 모아보기']
+      ['images/event-support-air-all-v3.jpg', '에어아치 · 설치 모습 모아보기']
     ],
     pororo: [
-      ['https://jbdongsim.co.kr/images/event-support-pororo-crong-v2.jpg', '뽀로로·크롱 대형 탈 행사 지원']
+      ['images/event-support-pororo-crong-v2.jpg', '뽀로로·크롱 대형 탈 행사 지원']
     ]
   };
   var css = document.createElement('style');

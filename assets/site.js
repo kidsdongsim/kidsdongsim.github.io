@@ -1,7 +1,7 @@
 (() => {
 const AREAS = [
-  ['사회정서','https://jbdongsim.co.kr/images/area-01.png'],['영어','https://jbdongsim.co.kr/images/area-02.png'],['독서','https://jbdongsim.co.kr/images/area-03.png'],['과학','https://jbdongsim.co.kr/images/area-04.png'],['미술','https://jbdongsim.co.kr/images/area-05.png'],['영아반','https://jbdongsim.co.kr/images/area-06.png'],
-  ['코딩','https://jbdongsim.co.kr/images/area-07.png'],['누리과정','https://jbdongsim.co.kr/images/area-08.png'],['생태','https://jbdongsim.co.kr/images/area-09.png'],['디지털·AI','https://jbdongsim.co.kr/images/area-10.png'],['PBL프로젝트','https://jbdongsim.co.kr/images/area-11.png'],['한글·수','https://jbdongsim.co.kr/images/area-12.png']
+  ['사회정서','images/area-01.png'],['영어','images/area-02.png'],['독서','images/area-03.png'],['과학','images/area-04.png'],['미술','images/area-05.png'],['영아반','images/area-06.png'],
+  ['코딩','images/area-07.png'],['누리과정','images/area-08.png'],['생태','images/area-09.png'],['디지털·AI','images/area-10.png'],['PBL프로젝트','images/area-11.png'],['한글·수','images/area-12.png']
 ];
 const PROGRAMS = [
   {area:'사회정서', name:'셀업키즈 (SEL UP)', vendor:'신한에듀', target:'유아반전용', ages:['유아'], intro:'K-SEL 5대 역량을 놀이로 키우는 사회정서학습 프로그램입니다.', points:['K-SEL 5대 핵심역량 중심','1~3단계 사회정서 성장','SEL 그림책·게임·마음 일기장','매일 아침 클래스 타임 카드']},
@@ -117,7 +117,7 @@ if (cards) {
     $('#count').innerHTML = `<b>${list.length}</b>개 프로그램` + (area !== 'all' ? ` · ${area} <a href="#" id="clr" style="text-decoration:underline; margin-left:6px">영역 전체 보기</a>` : '');
     cards.innerHTML = list.map(p => `
       <article class="pcard">
-        <div class="hd"><img src="${icon(p.area)}" alt=""><div><span class="chip">${esc(p.label || p.area)}</span><h3>${esc(p.name)}</h3></div>${(() => { const L = (window.JBMedia && window.JBMedia.lib) || {}; const it = L[p.name]; const EX = {'드아트빌':'artvillage','프레아트빌':'preartvillage','나은프로젝트':'naun','한국프로젝트':'kproject','원어민 영어수업':'native'}; if (it && it.cat) return `<button type="button" class="pthumb" data-mm-prog="${esc(p.name)}" data-mm-kind="cat" aria-label="${esc(p.name)} 카탈로그 보기"><img src="https://jbdongsim.co.kr/images/cover-${it.cat[0]}.jpg" alt="${esc(p.name)} 카탈로그 표지" loading="lazy"></button>`; const ex = EX[p.name]; return ex ? `<span class="pthumb pthumb-${ex}" aria-hidden="true"><img src="https://jbdongsim.co.kr/images/cover-${ex}.jpg" alt="" loading="lazy"></span>` : ''; })()}</div>
+        <div class="hd"><img src="${icon(p.area)}" alt=""><div><span class="chip">${esc(p.label || p.area)}</span><h3>${esc(p.name)}</h3></div>${(() => { const L = (window.JBMedia && window.JBMedia.lib) || {}; const it = L[p.name]; const EX = {'드아트빌':'artvillage','프레아트빌':'preartvillage','나은프로젝트':'naun','한국프로젝트':'kproject','원어민 영어수업':'native'}; if (it && it.cat) return `<button type="button" class="pthumb" data-mm-prog="${esc(p.name)}" data-mm-kind="cat" aria-label="${esc(p.name)} 카탈로그 보기"><img src="images/cover-${it.cat[0]}.jpg" alt="${esc(p.name)} 카탈로그 표지" loading="lazy"></button>`; const ex = EX[p.name]; return ex ? `<span class="pthumb pthumb-${ex}" aria-hidden="true"><img src="images/cover-${ex}.jpg" alt="" loading="lazy"></span>` : ''; })()}</div>
         <div class="meta"><span class="chip age">${esc(p.target)}</span>${p.vendor ? `<span class="chip ven">${esc(p.vendor)}</span>` : ''}${CARD_LINKS[p.name] ? `<span class="card-links">${CARD_LINKS[p.name].map(([t, id]) => cardLinkHtml(p.name, t, id)).join('')}</span>` : ''}</div>
         ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
         <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
