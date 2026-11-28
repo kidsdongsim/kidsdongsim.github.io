@@ -802,3 +802,7 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 /* 키즈동심 로고 색 (코랄 레드, 1번 하트 새싹 확정 2026-11-28) */
 .brand b{color:#E8474F}
 .brand span{color:#F2737A}
+
+/* 상호 옆 옛 이름 표기 (2026-11-28) */
+.brand b .brand-old{display:inline-block;margin-left:6px;font-size:12px;font-weight:500;color:#8A98AD;letter-spacing:-.01em;vertical-align:middle}
+@media (max-width:680px){.brand b .brand-old{font-size:10px;margin-left:4px}}
