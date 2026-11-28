@@ -1,5 +1,5 @@
 /* 키즈동심 계절 배경 (2026-11-28 대표님 요청)
-   - ~2026-12-31: 크리스마스(빨강 배경·눈·트리 조명·반짝이는 별) - 첫 화면, 각 메뉴 페이지 머리, 맨 아래 연락처(푸터)
+   - ~2026-12-31: 크리스마스(초록·금색 배경에 빨강 포인트·눈·트리 조명·반짝이는 별, 중부산동심 빨강과 구분) - 첫 화면, 각 메뉴 페이지 머리, 맨 아래 연락처(푸터)
    - 2027-01-01 ~ 2027-02-28: 홋카이도 설원(하얀 겨울 하늘·눈·설산·눈 덮인 마을)
    - 2027-03-01부터: 원래 파란 배경
    - 미리보기: 주소 뒤에 ?season=xmas / ?season=winter / ?season=off */
@@ -43,8 +43,8 @@
 
   if (X) {
     css +=
-      '.home-hero,.phero{background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.26),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,#6E0B18 0%,#A8142A 48%,#7C0E1E 100%)!important}' +
-      'footer{background:radial-gradient(600px 300px at 90% 0%,rgba(255,214,120,.18),rgba(0,0,0,0) 60%),linear-gradient(170deg,#5E0914 0%,#8E1023 55%,#650B18 100%)!important}' +
+      '.home-hero,.phero{background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.30),rgba(0,0,0,0) 60%),radial-gradient(520px 360px at 8% 0%,rgba(232,71,79,.28),rgba(0,0,0,0) 62%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,#0A3A2C 0%,#146A4B 48%,#0D4634 100%)!important}' +
+      'footer{background:radial-gradient(600px 300px at 90% 0%,rgba(255,214,120,.20),rgba(0,0,0,0) 60%),radial-gradient(500px 260px at 0% 100%,rgba(232,71,79,.18),rgba(0,0,0,0) 60%),linear-gradient(170deg,#082C21 0%,#0F5039 55%,#0A3628 100%)!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{background:rgba(255,255,255,.1)!important}';
   } else {
     css +=
