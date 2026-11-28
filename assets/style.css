@@ -806,3 +806,12 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 /* 상호 옆 옛 이름 표기 (2026-11-28) */
 .brand b .brand-old{display:inline-block;margin-left:6px;font-size:12px;font-weight:500;color:#8A98AD;letter-spacing:-.01em;vertical-align:middle}
 @media (max-width:680px){.brand b .brand-old{font-size:10px;margin-left:4px}}
+
+/* ===== 키즈동심 태블릿 보정 (2026-11-28) ===== */
+@media (min-width:761px){ .mb-shelf{grid-template-columns:repeat(5,minmax(0,1fr))} }
+@media (min-width:761px) and (max-width:1100px){
+  .mb-today{grid-template-columns:200px 1fr;gap:24px;padding:24px}
+  .mb-points{grid-template-columns:1fr}
+  .mb-shelf{gap:10px}
+  .mb-day{padding:10px 8px}
+}
