@@ -1,9 +1,9 @@
 (function () {
   // 키즈동심 방문자 수 (무료 카운터 abacus.jasoncameron.dev, 한국 시간 기준)
-  // 같은 브라우저는 하루 한 번만 집계. 키즈동심 자체 카운트로 2026-11-28부터 0에서 새로 셈.
+  // 같은 IP는 하루 한 번만 집계(브라우저 기록도 함께 사용). 2026-11-29 0시(한국 시간)부터 0에서 새로 셈.
   var wrap = document.querySelector('header.top .wrap');
   if (!wrap) return;
-  var API = 'https://abacus.jasoncameron.dev', NS = 'kidsdongsim-official-2026';
+  var API = 'https://abacus.jasoncameron.dev', NS = 'kidsdongsim-from-20261129';
   var BASE_TOTAL = 0, BASE_DAY = {};
   var cta = document.querySelector('header.top a.btn-teal');
   var st = document.createElement('style');
@@ -17,26 +17,35 @@
   el.setAttribute('aria-label', '방문자 수');
   el.innerHTML = '오늘 <b>-</b> · 누적 <b>-</b>';
   // 카운터 서버 응답이 느릴 수 있어, 이 브라우저가 마지막으로 본 숫자를 먼저 보여 준다
-  try { var last = JSON.parse(localStorage.getItem('kd-visit-last') || 'null'); if (last && last.total) el.innerHTML = '오늘 <b>' + Number(last.day === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) ? last.today : 0).toLocaleString('ko-KR') + '</b> · 누적 <b>' + Number(last.total).toLocaleString('ko-KR') + '</b>'; } catch (e) {}
+  try { var last = JSON.parse(localStorage.getItem('kd-visit-last2') || 'null'); if (last && last.total) el.innerHTML = '오늘 <b>' + Number(last.day === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) ? last.today : 0).toLocaleString('ko-KR') + '</b> · 누적 <b>' + Number(last.total).toLocaleString('ko-KR') + '</b>'; } catch (e) {}
   if (cta) { el.setAttribute('aria-hidden', 'true'); cta.appendChild(el); } else { wrap.appendChild(el); }
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var dayKey = 'day-' + day.replace(/-/g, '');
+  // 2026-11-29 00:00(한국 시간)부터 0에서 새로 셈. 그 전에는 세지 않고 0으로 표시
+  var started = Date.now() >= Date.parse('2026-11-29T00:00:00+09:00');
   var counted = false;
   try { counted = localStorage.getItem('kd-visit-day') === day; } catch (e) {}
   var bot = navigator.webdriver || /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent);
-  var hit = !counted && !bot;
   var fmt = function (n) { return Number(n || 0).toLocaleString('ko-KR'); };
-  function call(key) {
-    return fetch(API + (hit ? '/hit/' : '/get/') + NS + '/' + key, { cache: 'no-store' })
-      .then(function (r) { if (r.status === 404) return { value: 0 }; if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { return Number(d.value) || 0; });
+  var get = function (key) { return fetch(API + '/get/' + NS + '/' + key, { cache: 'no-store' }).then(function (r) { if (r.status === 404) return { value: 0 }; if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { return Number(d.value) || 0; }); };
+  var hitK = function (key) { return fetch(API + '/hit/' + NS + '/' + key, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { return Number(d.value) || 0; }); };
+  var sha = function (s) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b).slice(0, 8), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); };
+  // 같은 IP는 하루(한국 시간)에 한 번만 셈: IP는 원문을 저장하지 않고 날짜와 섞은 해시로만 확인
+  var isNewVisit = Promise.resolve(false);
+  if (started && !counted && !bot && window.crypto && crypto.subtle) {
+    isNewVisit = fetch('https://api.ipify.org?format=json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return sha('kd|' + day + '|' + j.ip); })
+      .then(function (h) { var ipKey = 'ip-' + day.replace(/-/g, '') + '-' + h; return get(ipKey).then(function (n) { if (n > 0) return false; return hitK(ipKey).then(function () { return true; }); }); })
+      .catch(function () { return false; });
   }
-  Promise.all([call(dayKey), call('total')])
+  isNewVisit
+    .then(function (isNew) { return isNew ? Promise.all([hitK(dayKey), hitK('total')]) : Promise.all([get(dayKey), get('total')]); })
     .then(function (v) {
-      if (hit) { try { localStorage.setItem('kd-visit-day', day); } catch (e) {} }
-      var td = v[0] + (BASE_DAY[day] || 0), tt = v[1] + BASE_TOTAL;
+      if (started) { try { localStorage.setItem('kd-visit-day', day); } catch (e) {} }
+      var td = started ? v[0] : 0, tt = started ? v[1] : 0;
       el.innerHTML = '오늘 <b>' + fmt(td) + '</b> · 누적 <b>' + fmt(tt) + '</b>';
-      try { localStorage.setItem('kd-visit-last', JSON.stringify({ day: day, today: td, total: tt })); } catch (e) {}
+      try { localStorage.setItem('kd-visit-last2', JSON.stringify({ day: day, today: td, total: tt })); } catch (e) {}
     })
     .catch(function () { if (/<b>-<\/b>/.test(el.innerHTML)) el.remove(); });
 })();
