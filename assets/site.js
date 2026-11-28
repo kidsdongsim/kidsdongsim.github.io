@@ -167,7 +167,7 @@ if (form) {
     // 접수 서버(구글 Apps Script) → 키즈동심 담당자 카카오톡 '나와의 채팅'으로 알림 (실패 시 이메일)
     const FORM_API = 'https://script.google.com/macros/s/AKfycbyqeGsLjIj_nRtGitFGEgWzRRolF9qtGjvKImLU6_lmCDqnDQMgTon6oWq5ELwOgOEZGA/exec';
     const body = new URLSearchParams({ who: f.get('who') || '', type: f.get('type') || '', org: f.get('org') || '', name: f.get('name') || '', tel: f.get('tel') || '', area: f.getAll('area').join(', '), msg: f.get('msg') || '' });
-    const show = ok => { if (title) title.textContent = ok ? '신청 내용이 전송되었습니다. 확인 후 빠르게 연락드리겠습니다.' : '전송이 잘 되지 않았습니다. 아래 내용을 복사해 두시고 사무실(053-942-2855)로 전화 주세요.'; if (btns) btns.style.display = ok ? 'none' : ''; r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    const show = ok => { if (title) title.textContent = ok ? '신청 내용이 전송되었습니다. 확인 후 빠르게 연락드리겠습니다.' : '전송이 잘 되지 않았습니다. 아래 내용을 복사해 두시고 대표(010-6268-0245)나 사무실(053-942-2855)로 전화 주세요.'; if (btns) btns.style.display = ok ? 'none' : ''; r.hidden = false; r.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     if (btn) { btn.disabled = true; btn.textContent = '전송 중…'; }
     fetch(FORM_API, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
       .then(res => res.json()).then(d => { show(!!(d && d.ok)); if (d && d.ok) { form.reset(); } })
