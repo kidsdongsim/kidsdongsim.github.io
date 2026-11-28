@@ -126,6 +126,8 @@ if (cards) {
   };
   $('#ageSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { age = b.dataset.age; render(); } });
   areaBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { area = area === b.dataset.area ? 'all' : b.dataset.area; render(); } });
+  // 위 그림의 영역 이름을 누르면 해당 영역 프로그램으로 바로 이동
+  document.addEventListener('click', e => { const j = e.target.closest('[data-area-jump]'); if (!j) return; const n = j.dataset.areaJump; if (!AREAS.some(a => a[0] === n)) return; e.preventDefault(); area = n; age = 'all'; render(); if (history.replaceState) history.replaceState(null, '', 'programs?area=' + encodeURIComponent(n) + '#areaBtns'); areaBtns.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   document.addEventListener('click', e => { if (e.target.id === 'clr') { e.preventDefault(); area = 'all'; render(); } });
   const guide = document.createElement('dialog');
   guide.className = 'program-guide';

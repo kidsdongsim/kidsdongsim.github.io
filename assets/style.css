@@ -815,3 +815,9 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
   .mb-shelf{gap:10px}
   .mb-day{padding:10px 8px}
 }
+
+/* 프로그램 페이지 그림 위 영역 바로가기 (2026-11-28) */
+.phero-art{position:relative}
+.phero-art .pin-link{z-index:2;cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,transform .2s}
+.phero-art .pin-link:hover,.phero-art .pin-link:focus-visible{background:var(--navy);color:#fff;transform:translate(-50%,-50%) scale(1.08)!important}
+#areaBtns{scroll-margin-top:110px}
