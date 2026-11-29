@@ -824,3 +824,4 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 
 /* 12개 영역 원형 배치 그림 (4:3) */
 .hero-art.ring-art,.phero-art.ring-art{aspect-ratio:4/3}
+.ring-art .pin{font-size:clamp(9px,.92vw,12.5px);padding:3px 10px}
