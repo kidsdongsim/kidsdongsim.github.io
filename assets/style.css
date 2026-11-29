@@ -825,3 +825,12 @@ header a[data-p='parents'],.dock a[data-p='parents']{display:none!important}
 /* 12개 영역 원형 배치 그림 (4:3) */
 .hero-art.ring-art,.phero-art.ring-art{aspect-ratio:4/3}
 .ring-art .pin{font-size:clamp(9px,.92vw,12.5px);padding:3px 10px}
+
+/* 상단 메뉴 글자 높이 한 줄로 맞춤 (두 줄 메뉴의 작은 글씨는 아래에 따로) - 중부산동심과 동일 */
+@media(min-width:1081px){
+ .top nav.main{align-items:center}
+ .top nav.main>a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:46px;min-height:46px;padding-top:0!important;padding-bottom:0!important;line-height:1.2}
+ .top nav.main>a.support-nav-link{position:relative;flex-direction:row;line-height:1.2}
+ .top nav.main>a.support-nav-link span{line-height:1.2}
+ .top nav.main>a.support-nav-link small{position:absolute;left:0;right:0;top:calc(50% + 11px);text-align:center;transform:none;line-height:11px}
+}
