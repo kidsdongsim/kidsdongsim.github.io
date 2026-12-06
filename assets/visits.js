@@ -49,3 +49,6 @@
     })
     .catch(function () { if (/<b>-<\/b>/.test(el.innerHTML)) el.remove(); });
 })();
+
+/* 2026-12-06 대표님 요청: 하단 'PC 버전으로 보기' 버튼 (휴대폰·태블릿) */
+(function () { try { var P = document.createElement('script'); P.src = '/assets/pcview.js?v=1'; document.head.appendChild(P); } catch (e) {} })();
