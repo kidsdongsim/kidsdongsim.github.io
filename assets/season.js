@@ -199,7 +199,7 @@
     var d0 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), q0 = null;
     try { q0 = new URLSearchParams(location.search).get('season'); } catch (e) {}
     var md0 = d0.slice(5), Y0 = +d0.slice(0, 4);
-    /* 2026-12-07 대표님 지시: 송구영신 12/28~12/31, 근하신년 1/1~1/5, 설 연휴(2027-02-05~02-09)에도 근하신년 */
+    /* 2026-12-10 대표님 지시(수정): 송구영신 12/26 0시~12/31 23:59 (기존 12/28), 이전: 2026-12-07 지시 12/28~12/31, 근하신년 1/1~1/5, 설 연휴(2027-02-05~02-09)에도 근하신년 */
     var SEOL = { 2027: ['02-05', '02-09'] }[Y0], seol = !!(SEOL && md0 >= SEOL[0] && md0 <= SEOL[1]);
     var mode = q0 === 'newyear' || q0 === 'yearend' ? q0 : (q0 ? null : ((md0 >= '01-01' && md0 <= '01-05') || seol ? 'newyear' : (md0 >= '12-26' ? 'yearend' : null)));
     if (!mode) return;
@@ -221,7 +221,7 @@
       '.home-hero h1 em,.phero h1 em{color:#F7C948!important}' +
       '.home-hero .eyebrow,.phero .eyebrow{color:#F7C948!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#F7C948!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.1)!important}' +
-      'footer{background:linear-gradient(rgba(14,18,52,.80),rgba(10,13,40,.90)),url(' + BG + ') ' + (NY ? '80%' : '75%') + ' center/cover no-repeat,#12163c!important}' /* 2026-12-07 대표님 요청: 맨 아래 연락처 칸도 스킨 사진으로 */ +
+      /* 2026-12-10 대표님 지시: 스킨이 바뀌면 하단(연락처 칸)도 카테고리·휴대폰까지 모두 메인 하단과 같게 */ 'html:root body:not(#_x) footer>.tn-layer{display:none!important}' + 'html:root body:not(#_x) footer{background:linear-gradient(rgba(14,18,52,.80),rgba(10,13,40,.90)),url(' + BG + ') ' + (NY ? '80%' : '75%') + ' center/cover no-repeat,#12163c!important}' /* 2026-12-07 대표님 요청: 맨 아래 연락처 칸도 스킨 사진으로 */ +
       '.ny-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 10px;border:1px solid rgba(247,201,72,.55);border-radius:999px;background:rgba(10,14,45,.45);color:#FBE7A6;font-size:15px;font-weight:700;letter-spacing:.02em;position:relative;z-index:2}' +
       '.ny-badge b{font-family:"Nanum Myeongjo","Batang","Noto Serif KR",serif;font-size:22px;color:#F7C948;letter-spacing:.18em;font-weight:800}' +
       '.ny-seal{position:absolute;right:3.5%;top:7%;z-index:2;writing-mode:vertical-rl;font-family:"Nanum Myeongjo","Batang","Noto Serif KR",serif;font-size:52px;font-weight:800;letter-spacing:.12em;color:#FFE7A8;text-shadow:0 2px 18px rgba(255,170,60,.65),0 0 2px rgba(0,0,0,.4);pointer-events:none}' +
@@ -268,7 +268,7 @@
       '.home-hero .sub,.home-hero p,.phero p,.phero .sub,.phero .lead{color:#3E4F69!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#12294A!important;border-color:rgba(18,41,74,.4)!important;background:rgba(255,255,255,.75)!important}' +
       '.home-hero .who,.home-hero .who *{color:#12294A}.home-hero .who a{background:rgba(255,255,255,.75)!important;border-color:rgba(18,41,74,.18)!important}' +
-      'footer{background:linear-gradient(rgba(16,28,58,.82),rgba(12,22,48,.92)),url(' + IMG + ') 70% center/cover no-repeat,#14304F!important}' +
+      'html:root body:not(#_x) footer>.tn-layer{display:none!important}' + 'html:root body:not(#_x) footer{background:linear-gradient(rgba(16,28,58,.82),rgba(12,22,48,.92)),url(' + IMG + ') 70% center/cover no-repeat,#14304F!important}' +
       '@media(max-width:1180px){.home-hero,.phero{background-size:auto 560px!important;background-position:70% top!important}}';
     var st = document.createElement('style'); st.id = 'season-style'; st.textContent = css;
     (document.head || document.documentElement).appendChild(st);
@@ -276,7 +276,7 @@
   if (window.__jbNewYear) return;
   var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   var md = day.slice(5);
-  var theme = (md >= '12-01' && md <= '12-13') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
+  var theme = (md >= '12-01' && md <= '12-09') ? 'xmas' : ((md >= '01-06' && md <= '01-31') ? 'winter' : null);
   try { var q = new URLSearchParams(location.search).get('season'); if (q) theme = (q === 'off' ? null : q); } catch (e) {}
   if (theme !== 'xmas' && theme !== 'winter') return;
 
@@ -329,7 +329,7 @@
       '.home-hero .sub,.phero p,.phero .sub,.phero .lead{color:#4A5D78!important}' +
       '.home-hero .btn-ghost,.phero .btn-ghost{color:#12294A!important;border-color:rgba(18,41,74,.4)!important;background:rgba(255,255,255,.7)!important}' +
       '.home-hero .who,.home-hero .who *{color:#12294A}.home-hero .who a{background:rgba(255,255,255,.75)!important;border-color:rgba(18,41,74,.18)!important}' +
-      'footer{background:linear-gradient(rgba(16,36,64,.80),rgba(12,28,52,.90)),url(https://jbdongsim.co.kr/images/season/winter-snowfield.jpg?v=1) 70% center/cover no-repeat,#14304F!important}';
+      'html:root body:not(#_x) footer>.tn-layer{display:none!important}' + 'html:root body:not(#_x) footer{background:linear-gradient(rgba(16,36,64,.80),rgba(12,28,52,.90)),url(https://jbdongsim.co.kr/images/season/winter-snowfield.jpg?v=1) 70% center/cover no-repeat,#14304F!important}';
   }
 
   // 배경 색은 첫 화면이 그려지기 전에 바로 적용 (깜박임 방지)
@@ -487,32 +487,66 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 
+/* 2026-12-10 수정: 12월 펠트트리 톤(html body .home-hero !important)에 덮여 사진이 안 보이던 문제 → 선택자 앞에 html body 추가 */
 /* 2026-12-07 대표님 요청: 12월 크리스마스 실사 스킨 시안 (미리보기 전용, 실제 적용 전)
    ?season=xmas2 (부산 크리스마스트리 거리) / ?season=xmas3 (눈 내린 유치원 앞 트리) · 주소 뒤에 붙일 때만 보임 */
 (function () {
   var q = null; try { q = new URLSearchParams(location.search).get('season'); } catch (e) {}
   var mdX = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 10);
-  /* 키즈동심: 실사 크리스마스(부산 거리) 사용 안 함 */ /* 2026-12-07 대표님 지시(수정): 12/14~12/27 실사 크리스마스(시안 A) 기본 적용, 매년 */
+  /* 키즈동심: 실사 크리스마스(부산 거리) 사용 안 함 */ /* 2026-12-10 대표님 지시: 실사 크리스마스 12/10~12/25 기본 적용(12/26부터 송구영신), 매년 */
   if (q !== 'xmas2' && q !== 'xmas3') return;
-  var BG = q === 'xmas2' ? 'https://jbdongsim.co.kr/images/season/xmas-street.jpg?v=1' : 'https://jbdongsim.co.kr/images/season/xmas-kinder.jpg?v=1';
+  var BG = q === 'xmas2' ? 'https://jbdongsim.co.kr/images/season/xmas-street-hd.jpg?v=1' : 'https://jbdongsim.co.kr/images/season/xmas-kinder.jpg?v=1';
+  /* 2026-12-10 대표님 요청: 카테고리 페이지는 대형 트리 없이 거리 조명 사진으로 */
+  var BGC = q === 'xmas2' ? 'https://jbdongsim.co.kr/images/season/xmas-lights.jpg?v=1' : BG;
   var H = '.home-hero,.phero,.ot-hero:not(.ot-photo)';
-  var css = H.split(',').map(function (s) { return s + '{position:relative;overflow:hidden;background:url(' + BG + ') 70% center/cover no-repeat,#0b1230!important}'; }).join('') +
-    H.split(',').map(function (s) { return s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
+  var css = H.split(',').map(function (s) { return 'html:root body ' + s + '{position:relative;overflow:hidden;background:url(' + (s === '.home-hero' ? BG + ') 70% center' : BGC + ') 50% 45%') + '/cover no-repeat,#0b1230!important}'; }).join('') +
+    H.split(',').map(function (s) { return 'html:root body ' + s + '::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,40,.86) 0%,rgba(8,12,40,.55) 38%,rgba(8,12,40,0) 68%);z-index:1;pointer-events:none}'; }).join('') +
     '.home-hero>*,.phero>*,.ot-hero>*{position:relative;z-index:2}' +
     '.home-hero .hero-art,.phero .phero-art{visibility:hidden}' +
     '.home-hero h1,.phero h1,.phero h2,.home-hero .lead,.home-hero p,.phero p,.phero .lead,.home-hero .sub,.phero .sub{color:#fff!important}' +
     '.home-hero h1 em,.phero h1 em{color:#F7C948!important}' +
     '.home-hero .eyebrow,.phero .eyebrow{color:#F7C948!important}.home-hero .eyebrow::before,.phero .eyebrow::before{background:#F7C948!important}' +
     '.home-hero .btn-ghost,.phero .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.1)!important}' +
-    'footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
+    'html:root body footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
     '.xm-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 18px 8px 10px;border:1px solid rgba(247,201,72,.55);border-radius:999px;background:rgba(10,14,45,.45);color:#FBE7A6;font-size:15px;font-weight:700;position:relative;z-index:2}' +
     '.xm-badge b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:21px;color:#F7C948;letter-spacing:.04em}' +
     '.xm-snow{position:absolute;top:-12px;z-index:2;border-radius:50%;background:#fff;pointer-events:none;animation:xmFall linear infinite}' +
     '@keyframes xmFall{to{transform:translate3d(40px,1300px,0)}}' +
     '@media(max-width:680px){.xm-badge{font-size:12.5px;gap:8px;padding:6px 12px 6px 8px}.xm-badge b{font-size:16px}}' +
-    '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}';
+    /* 2026-12-10 대표님 요청: 휴대폰에서 글씨가 트리 조명과 겹쳐 읽기 어려움 → 휴대폰에서만 글 뒤를 더 어둡게, 글자 그림자 */
+    '@media(max-width:680px){html:root body .home-hero::before,html:root body .phero::before,html:root body .ot-hero:not(.ot-photo)::before{background:linear-gradient(90deg,rgba(6,10,34,.90) 0%,rgba(6,10,34,.78) 55%,rgba(6,10,34,.45) 100%)!important}' +
+    'html:root body .home-hero h1,html:root body .home-hero p,html:root body .home-hero .lead,html:root body .home-hero .eyebrow,html:root body .phero h1,html:root body .phero h2,html:root body .phero p,html:root body .phero .eyebrow{text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}' +
+    '.xm-badge b{white-space:nowrap}.xm-badge{background:rgba(6,10,34,.7)}}' +
+    '@media(prefers-reduced-motion:reduce){.xm-snow{display:none}}' +
+    /* 2026-12-10 대표님 요청: 카테고리(및 휴대폰 홈) 하단 연락처 칸도 빨간 톤 대신 메인 PC 하단과 같은 실사 스킨으로 */
+    'html:root body:not(#_x) footer{background:linear-gradient(rgba(10,14,44,.80),rgba(8,10,34,.90)),url(' + BG + ') 72% center/cover no-repeat,#0b1230!important}' +
+    'html:root body:not(#_x) footer>.tn-layer{display:none!important}' +
+    /* 2026-12-10 대표님 요청: 카테고리 그림이 스킨 위에 떠 보이지 않게 얇은 흰 테두리 */
+    'html:root body .phero .phero-art>img{border:4px solid rgba(255,255,255,.95)!important;box-sizing:border-box;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 18px 40px -18px rgba(0,0,0,.6)!important}' +
+    '@media(max-width:680px){html:root body .phero .phero-art>img{border-width:3px!important}}' +
+    /* 2026-12-10 대표님 요청: 실사 스킨에는 초록 펠트 트리 아이콘이 어울리지 않아 모두 숨김 */
+    'html:root body .tn-layer img,html:root body .tn-band img,html:root body .tn-ground img,html:root body .sn-tree,html:root body svg.tr{display:none!important}';
   var st = document.createElement('style'); st.id = 'season-style-xmas-preview'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
+  /* 2026-12-10 대표님 요청: 넓은 PC 화면에서 사진 위·아래가 잘려 트리 별이 안 보이고 트리가 오른쪽으로 치우치던 문제
+     → 첫 화면이 사진보다 가로로 길면 높이에 맞추고(별·선물 모두 보임) 트리를 화면 66% 위치로(태블릿 화면 느낌), 오른쪽은 넓힌 사진(xmas-street-wide.jpg)으로 채움.
+     뚝딱블록 안내는 사진과 겹치지 않게 바로 아래로. */
+  var st2 = document.createElement('style'); st2.id = 'season-style-xmas-fit';
+  st2.textContent = 'html:root body .tt-out{margin-top:18px!important}';
+  (document.head || document.documentElement).appendChild(st2);
+  if (q === 'xmas2') {
+    var WIDE = 'https://jbdongsim.co.kr/images/season/xmas-street-wide.jpg?v=2', fitX = function () {
+      var h = document.querySelector('.home-hero'); if (!h) return;
+      var r = h.getBoundingClientRect(); if (!r.height) return;
+      if (r.width / r.height <= 2.3) { h.style.removeProperty('background'); return; }
+      var Wi = r.height * 2600 / 833, left = 0.66 * r.width - 0.5635 * Wi;
+      if (left + Wi < r.width) left = r.width - Wi;
+      h.style.setProperty('background', 'url(' + WIDE + ') ' + Math.round(left) + 'px 0/auto 100% no-repeat,#0c1018', 'important');
+    };
+    var goFit = function () { fitX(); setTimeout(fitX, 400); setTimeout(fitX, 1500); addEventListener('resize', fitX); addEventListener('load', fitX); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', goFit); else goFit();
+  }
+
   var go = function () {
     document.querySelectorAll('.sn-layer,.sn-ground,.sn-band,.sn-tree').forEach(function (e) { e.remove(); });
     var small = window.innerWidth < 700;
@@ -528,7 +562,7 @@
 
 /* 2026-12-07 대표님 지시: 각 카테고리(메뉴 페이지 .phero)는 크리스마스 톤을 유지한 월별 "톤 스킨"(진한 그라데이션 바탕 + 별 + 떨어지는 효과 + 하단 언덕과 펠트 미니어처 장식).
    홈은 PC(1181px 이상)만 기존 실사 사진 스킨, 휴대폰·태블릿(1180px 이하)은 홈도 톤 스킨.
-   12/1~27 빨간 톤 + 펠트 트리(12/1~13은 홈 PC 포함), 12/28~31·1/1~5·설 연휴 새해(남색 + 복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
+   12/1~25 크리스마스 톤(12/1~9는 홈 PC 포함), 12/26~31·1/1~5·설 연휴 새해(남색 + 복주머니), 1/6~31 겨울(눈사람), 2~11월 월별
    미리보기: 주소 뒤에 ?tone=m04 (m02~m11, jan-ny, jan-w, dec) */
 (function () {
   var p = location.pathname.replace(/\/+$/, ''), HOME = (p === '' || /^\/index(\.html)?$/.test(p));
@@ -539,7 +573,7 @@
   var key;
   if (q) key = q;
   else if (qs) key = /^m(0[2-9]|1[01])$/.test(qs) ? qs : (qs === 'newyear' || qs === 'yearend' ? 'jan-ny' : (qs === 'winter' ? 'jan-w' : (/^(xmas|xmas2|xmas3)$/.test(qs) ? 'dec' : null)));
-  else if (md >= '12-01') key = md <= '12-25' ? 'dec' : 'jan-ny'; /* 2026-12-07 대표님 지시: 12월 내내 펠트 트리, 12/28~31은 새해 느낌 */
+  else if (md >= '12-01') key = md <= '12-25' ? 'dec' : 'jan-ny'; /* 2026-12-10 수정: 12/1~25 크리스마스, 12/26~31 송구영신(새해 톤) */
   else if (md <= '01-05') key = 'jan-ny';
   else if (md <= '01-31') key = 'jan-w';
   else if (SEOL && md >= SEOL[0] && md <= SEOL[1]) key = 'jan-ny';
@@ -562,7 +596,7 @@
   if (!key || !PAL[key]) return;
   window.__jbTone = key; if (HOME) window.__jbToneHome = true;
   /* 12/1~13은 홈 PC에도 사진 스킨이 없으므로(빨간 크리스마스) 홈 PC까지 펠트 트리 톤 */
-  var ALLW = HOME && ((!q && !qs && md >= '12-01' && md <= '12-13') || qs === 'xmas');
+  var ALLW = HOME && ((!q && !qs && md >= '12-01' && md <= '12-09') || qs === 'xmas');
   var c = PAL[key], bg = c[0], hill = c[1], S = HOME ? 'html body .home-hero' : 'html body .phero', ART = HOME ? '.hero-art' : '.phero-art';
   var css =
     S + '{position:relative;overflow:hidden;background:radial-gradient(700px 420px at 85% 10%,rgba(255,214,120,.24),rgba(0,0,0,0) 60%),radial-gradient(600px 400px at 5% 95%,rgba(255,255,255,.10),rgba(0,0,0,0) 60%),linear-gradient(160deg,' + bg[0] + ' 0%,' + bg[1] + ' 48%,' + bg[2] + ' 100%)!important}' +
